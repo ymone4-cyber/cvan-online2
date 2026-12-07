@@ -1,0 +1,25 @@
+/* CVAN — finitions de design, cahiers de cours et guide (chargé après la feuille principale) */
+html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.card{box-shadow:var(--sh-1);transition:box-shadow var(--t) var(--ease)}.card:hover{box-shadow:var(--sh-2)}
+button{transition:transform var(--t) var(--ease),box-shadow var(--t) var(--ease),filter var(--t)}
+button:hover:not(:disabled){transform:translateY(-1px);box-shadow:var(--sh-brand)}button:active{transform:none;box-shadow:none}
+input:focus,select:focus{border-color:var(--brand);box-shadow:0 0 0 4px color-mix(in srgb,var(--brand) 18%,transparent)}
+.site-tab{transition:background var(--t),color var(--t),border-color var(--t)}
+@media print{.card{box-shadow:none}}
+/* Évaluation activée par l'enseignant : les textes de domaines (logique, raisonnement, psychologie) s'effacent */
+.exam-live #sites,.exam-live #region{display:none!important}
+/* Cahiers */
+.cv-view{padding:8px 0 40px}.cv-wrap{max-width:1100px;margin:0 auto;padding:16px 20px}
+.cv-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.cv-tabs button,.cv-b{margin:0;padding:10px 16px}.cv-tabs button.on{background:var(--brand);color:var(--on);border-color:var(--brand)}
+.cv-prog{height:10px;background:var(--line);border-radius:99px;overflow:hidden}.cv-prog b{display:block;height:100%;background:linear-gradient(90deg,var(--brand),var(--ok));transition:width .6s var(--ease)}
+.cv-track{position:relative;display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px 8px 26px 34px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.cv-cahier{position:relative;flex:0 0 min(88vw,640px);scroll-snap-align:center;background:var(--cv-paper);border:1px solid var(--cv-paper-line);border-radius:6px 14px 14px 6px;padding:22px 24px 24px 38px;box-shadow:var(--sh-2);color:var(--cv-paper-ink)}
+.cv-cahier::before{content:"";position:absolute;left:10px;top:14px;bottom:14px;width:16px;background:radial-gradient(circle at 8px 10px,var(--cv-paper-hole) 4px,var(--cv-paper-ring) 5px,transparent 6px) 0 0/16px 26px repeat-y}
+.cv-cahier::after{content:"";position:absolute;left:34px;top:0;bottom:0;width:2px;background:color-mix(in srgb,var(--cv-purple) 35%,transparent)}
+.cv-cahier small{color:var(--cv-paper-mute);font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.72rem}
+.cv-cahier h3{margin:4px 0 8px;font-size:1.25rem}.cv-cahier h4{margin:18px 0 6px;color:var(--cv-purple-700)}.cv-cahier ul{margin:6px 0 10px;padding-left:20px}.cv-cahier .cv-ok{color:var(--cv-paper-ok)}.cv-cahier .cv-ko{color:var(--cv-paper-ko)}
+.cv-code{background:var(--cv-code-bg);color:var(--cv-code-ink);padding:12px 14px;border-radius:10px;overflow:auto;font:13px/1.5 ui-monospace,Consolas,monospace;white-space:pre}
+.cv-sol{margin-top:8px}.cv-q{margin:10px 0}.cv-q label{display:block;font-weight:500;margin:4px 0;padding:6px 8px;border-radius:8px;cursor:pointer}.cv-q label:hover{background:var(--cv-purple-50)}.cv-q input{width:auto;margin-right:8px}
+.cv-res p{margin:4px 0}.cv-ok{color:var(--ok)}.cv-ko{color:var(--ko)}
+.cv-nav{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:4px}.cv-nav button{margin:0;padding:8px 14px}.cv-count{color:var(--mute);font-weight:700;min-width:110px;text-align:center}
+@media(max-width:640px){.cv-wrap{padding:12px}.cv-cahier{padding:18px 16px 20px 34px}}

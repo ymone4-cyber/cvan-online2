@@ -1,0 +1,81 @@
+/* CVAN seasonal identity, classroom pages and local course helper. */
+:root[data-season="christmas"] { --season-accent:#b63542; --season-soft:#f7e8e8; }
+:root[data-season="new-year"] { --season-accent:#b17a13; --season-soft:#f5eddb; }
+:root[data-season="spring"] { --season-accent:#7d8e38; --season-soft:#eef2df; }
+:root[data-season="summer"] { --season-accent:#c17320; --season-soft:#fbefdc; }
+:root[data-season="autumn"] { --season-accent:#a75328; --season-soft:#f6e9df; }
+:root[data-season="halloween"] { --season-accent:#bd5b1f; --season-soft:#f7e8dc; }
+@media(prefers-color-scheme:dark){
+  :root:not([data-theme="light"])[data-season="christmas"],:root[data-theme="dark"][data-season="christmas"]{--season-accent:#e1838d;--season-soft:#3a252d}
+  :root:not([data-theme="light"])[data-season="new-year"],:root[data-theme="dark"][data-season="new-year"]{--season-accent:#e5bd68;--season-soft:#3b3324}
+  :root:not([data-theme="light"])[data-season="spring"],:root[data-theme="dark"][data-season="spring"]{--season-accent:#c3d17b;--season-soft:#303625}
+  :root:not([data-theme="light"])[data-season="summer"],:root[data-theme="dark"][data-season="summer"]{--season-accent:#e8ae64;--season-soft:#3b2d20}
+  :root:not([data-theme="light"])[data-season="autumn"],:root[data-theme="dark"][data-season="autumn"]{--season-accent:#e4986e;--season-soft:#3a2922}
+  :root:not([data-theme="light"])[data-season="halloween"],:root[data-theme="dark"][data-season="halloween"]{--season-accent:#efa16e;--season-soft:#3b2b22}
+}
+:root[data-theme="dark"][data-season="christmas"]{--season-accent:#e1838d;--season-soft:#3a252d}
+:root[data-theme="dark"][data-season="new-year"]{--season-accent:#e5bd68;--season-soft:#3b3324}
+:root[data-theme="dark"][data-season="spring"]{--season-accent:#c3d17b;--season-soft:#303625}
+:root[data-theme="dark"][data-season="summer"]{--season-accent:#e8ae64;--season-soft:#3b2d20}
+:root[data-theme="dark"][data-season="autumn"]{--season-accent:#e4986e;--season-soft:#3a2922}
+:root[data-theme="dark"][data-season="halloween"]{--season-accent:#efa16e;--season-soft:#3b2b22}
+:root[data-season] header{border-bottom:3px solid var(--season-accent)}
+:root[data-season] .cvx-kicker,:root[data-season] .policy-kicker{color:var(--season-accent)}
+:root[data-season] .cvx-title em{color:var(--season-accent)}
+:root[data-season] .site-nav .site-tab[aria-current="page"]{box-shadow:inset 0 -3px var(--season-accent)}
+.cvx-parent--uvci{margin-left:0}
+@media(max-width:900px){header>div{gap:9px}.cvx-parent--uvci{margin-left:auto}}
+@media(max-width:760px){header>div{justify-content:flex-start}.cvx-parent--uvci{margin-left:auto}.cvx-parent{font-size:11px}}
+
+/* A small notebook-style rebus, matched to the existing course pages. */
+.cv-riddle-board{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:18px 0;padding:16px;border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--card) 82%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:var(--sh-1)}
+.cv-rebus-tile,.cv-rebus-answer{min-width:64px;padding:11px 14px;border:1px solid color-mix(in srgb,var(--brand) 25%,var(--line));border-radius:12px;background:var(--card);color:var(--brand);font:800 1.05rem/1.2 var(--font-display);text-align:center;box-shadow:0 5px 14px rgb(var(--cv-shadow-rgb)/.09)}
+.cv-rebus-join{color:var(--accent-text);font:800 1.2rem/1 var(--font-display)}
+.cv-rebus-answer{border-style:dashed;background:var(--tint)}
+
+/* Seasonal selector in the authenticated teacher workspace. */
+.season-manager{margin:18px 0 22px;padding:18px;border:1px solid color-mix(in srgb,var(--season-accent,var(--brand)) 34%,var(--line));border-radius:18px;background:color-mix(in srgb,var(--card) 82%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:var(--sh-1)}
+.season-manager h2{margin:0 0 5px;font:800 1.08rem/1.25 var(--font-display)}
+.season-manager>p{margin:0 0 13px;color:var(--mute);font-size:.9rem}
+.season-options{display:flex;flex-wrap:wrap;gap:8px}
+.season-option{display:inline-flex;align-items:center;gap:8px;min-height:42px;margin:0;padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:700 .88rem/1 var(--font-body);cursor:pointer}
+.season-option[aria-pressed="true"]{border-color:var(--season-accent,var(--brand));box-shadow:0 0 0 2px color-mix(in srgb,var(--season-accent,var(--brand)) 20%,transparent);color:var(--season-accent,var(--brand))}
+.season-swatch{width:13px;height:13px;border:2px solid currentColor;border-radius:50%;background:var(--swatch);flex:none}
+.season-status{min-height:1.3em;margin:11px 0 0!important;font-size:.8rem!important}
+.season-status[data-state="error"]{color:var(--ko)}
+
+/* The helper answers from a short local FAQ; it sends no prompt to a service. */
+#cvan-help-launch{position:fixed;z-index:120;right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));display:inline-flex;align-items:center;gap:9px;min-height:54px;margin:0;padding:10px 16px;border:1px solid rgb(var(--cv-white-rgb)/.38);border-radius:999px;background:linear-gradient(135deg,var(--cv-purple-700),var(--cv-purple-900));color:#fff;box-shadow:0 12px 32px rgb(var(--cv-shadow-rgb)/.28);font:800 .9rem/1 var(--font-display);cursor:pointer}
+#cvan-help-launch[hidden],#cvan-help-panel[hidden]{display:none!important}
+#cvan-help-launch svg{width:22px;height:22px;flex:none}
+#cvan-help-launch:hover{transform:translateY(-2px)}
+#cvan-help-panel{position:fixed;z-index:121;right:max(16px,env(safe-area-inset-right));bottom:calc(max(18px,env(safe-area-inset-bottom)) + 68px);display:flex;flex-direction:column;width:min(390px,calc(100vw - 24px));max-height:min(560px,calc(100dvh - 120px));overflow:hidden;border:1px solid rgb(var(--cv-white-rgb)/.36);border-radius:20px;background:color-mix(in srgb,var(--card) 84%,transparent);-webkit-backdrop-filter:blur(20px) saturate(135%);backdrop-filter:blur(20px) saturate(135%);color:var(--ink);box-shadow:0 22px 64px rgb(var(--cv-shadow-rgb)/.28)}
+.cvan-help-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 17px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--brand) 6%,transparent)}
+.cvan-help-head strong{display:block;font:800 .96rem/1.2 var(--font-display)}
+.cvan-help-head small{display:block;margin-top:3px;color:var(--mute);font-size:.76rem}
+.cvan-help-close{width:38px;height:38px;min-height:38px;margin:0;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--ink);font-size:1.2rem}
+.cvan-help-log{display:flex;flex-direction:column;gap:9px;min-height:90px;overflow:auto;padding:14px}
+.cvan-help-msg{max-width:92%;margin:0;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--card);font-size:.88rem;line-height:1.45;white-space:pre-wrap}
+.cvan-help-msg[data-from="helper"]{align-self:flex-start;border-bottom-left-radius:4px}
+.cvan-help-msg[data-from="visitor"]{align-self:flex-end;border-color:color-mix(in srgb,var(--accent) 28%,var(--line));background:color-mix(in srgb,var(--accent) 10%,var(--card));border-bottom-right-radius:4px}
+.cvan-help-quick{display:flex;flex-wrap:wrap;gap:7px;padding:0 14px 12px}
+.cvan-help-quick button{min-height:34px;margin:0;padding:7px 10px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--brand);font:700 .77rem/1.1 var(--font-body)}
+.cvan-help-form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.cvan-help-form input{min-width:0;flex:1;margin:0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit}
+.cvan-help-form button{min-width:44px;margin:0;padding:9px 12px;border-radius:12px;font-weight:800}
+.cvan-help-note{margin:0;padding:0 14px 12px;color:var(--mute);font-size:.72rem;line-height:1.4}
+.exam-live #cvan-help-launch,.exam-live #cvan-help-panel{display:none!important}
+
+/* Legal pages and compact links in the existing footer. */
+.policy-card{max-width:900px;margin:24px auto;padding:clamp(20px,4vw,38px);line-height:1.7}
+.policy-card h1{margin:.2em 0 .3em;font:800 clamp(1.7rem,1.2rem + 2vw,2.5rem)/1.15 var(--font-display);letter-spacing:-.025em}
+.policy-card h2{margin:1.5em 0 .4em;font:800 1.1rem/1.3 var(--font-display);color:var(--season-accent,var(--brand))}
+.policy-card li{margin:.4em 0}
+.policy-kicker{margin:0;font:800 .73rem/1.2 var(--font-display);letter-spacing:.14em;text-transform:uppercase}
+.policy-updated,.policy-note{color:var(--mute);font-size:.86rem}
+.policy-note{margin:1.5em 0;padding:12px;border-left:3px solid var(--season-accent,var(--accent));background:color-mix(in srgb,var(--season-accent,var(--brand)) 7%,var(--card))}
+.cvx-foot-col button[data-cvx-view]{width:100%;cursor:pointer}
+@media(max-width:560px){#cvan-help-launch{min-height:50px;padding:9px 13px}#cvan-help-panel{right:12px;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 62px);max-height:calc(100dvh - 100px)}.season-manager{padding:15px}.season-option{flex:1 1 132px;justify-content:flex-start}}
+@media(prefers-reduced-motion:reduce){#cvan-help-launch,.season-option{transition:none;scroll-behavior:auto}}
+@media(forced-colors:active){.season-option,.cv-riddle-board,#cvan-help-panel{backdrop-filter:none;background:Canvas;color:CanvasText}.season-option[aria-pressed="true"]{outline:2px solid Highlight}}
+@media print{#cvan-help-launch,#cvan-help-panel,.season-manager{display:none!important}}
