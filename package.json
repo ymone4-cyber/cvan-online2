@@ -1,0 +1,20 @@
+{
+  "name": "cvan-online-shared-assessments",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "devDependencies": {
+    "jsdom": "^26.0.0",
+    "wrangler": "^4.0.0"
+  },
+  "scripts": {
+    "csp": "node scripts/update-csp-hashes.mjs index.html",
+    "sync": "node scripts/sync-public.mjs",
+    "build:site": "node scripts/update-csp-hashes.mjs index.html && node scripts/sync-public.mjs && node scripts/update-csp-hashes.mjs public/index.html",
+    "db:init": "wrangler d1 execute cvan-db --remote --file=migrations/0001_init.sql",
+    "db:init:local": "wrangler d1 execute cvan-db --local --file=migrations/0001_init.sql",
+    "dev": "wrangler dev",
+    "deploy": "npm run build:site && wrangler deploy",
+    "test": "node tests/smoke.cjs && node tests/learn.cjs && node tests/api.mjs"
+  }
+}

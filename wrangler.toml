@@ -1,0 +1,20 @@
+name = "cvan-online"
+main = "src/worker.js"
+compatibility_date = "2026-11-01"
+
+# Fichiers du site (dossier public/). Seules les adresses /api/* passent par le Worker.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+# Base de données D1 : évaluations, copies, réglages.
+# Après `npx wrangler d1 create cvan-db`, remplacez database_id par l'identifiant affiché.
+[[d1_databases]]
+binding = "DB"
+database_name = "cvan-db"
+database_id = "96b47b49-8e08-4a6b-9d07-80b11d77412d"
+# Bucket R2 : PDF des exercices et des corrigés (privé).
+[[r2_buckets]]
+binding = "FILES"
+bucket_name = "cvan-files"
