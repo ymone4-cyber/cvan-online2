@@ -1,0 +1,310 @@
+/* ==========================================================================
+   CVAN.ONLINE — système de design (identité de la CVAN, site mère : cvan.online)
+
+   ORIGINE DES VALEURS
+   • MESURÉ  : --cv-purple et --cv-green sont lus pixel par pixel sur le logo fourni.
+   • DÉRIVÉ  : les autres teintes de violet et de vert (900 → 50) sont calculées à partir
+               des deux couleurs mesurées ; leurs contrastes (WCAG AA) ont été vérifiés.
+   • CHOISI  : rayons, ombres, espacements, polices. Le CSS de cvan.online n'était pas
+               lisible depuis l'outil de lecture : ces valeurs viennent du projet existant
+               ou d'un choix neutre. À remplacer ici, en un seul endroit, si tu veux
+               les aligner sur le modèle.
+   ========================================================================== */
+
+:root{
+  /* ---------- 1. Couleurs de marque (mesurées sur le logo) ---------- */
+  --cv-purple:#932983;
+  --cv-green:#02853f;
+
+  /* ---------- 2. Échelles dérivées ---------- */
+  --cv-purple-900:#2a0a27; --cv-purple-800:#4a1243; --cv-purple-700:#6e1c62;
+  --cv-purple-400:#d98ccd; --cv-purple-200:#ecc5e6; --cv-purple-100:#f1dff0; --cv-purple-50:#f8eff8;
+  --cv-green-900:#013d1b;  --cv-green-700:#02642f;  --cv-green-400:#4ccf88;
+  --cv-green-300:#7fe0ae;  --cv-green-100:#dcf3e6;
+
+  /* ---------- 3. Neutres ---------- */
+  --cv-white:#ffffff;      --cv-black:#000000;
+  --cv-night:#150e18;      --cv-night-2:#1e1522;
+  --cv-white-rgb:255 255 255; --cv-black-rgb:0 0 0;
+  --cv-shadow-rgb:29 20 36;
+  --cv-glow-rgb:217 140 205;       /* lueur lilas du hero */
+  --cv-code-bg:#1d1424;  --cv-code-ink:#f5eef6;
+  --cv-paper:#fffdfa; --cv-paper-line:#e8dde6; --cv-paper-ink:#1d1424; --cv-paper-mute:#5c4d60; --cv-paper-ok:#02642f; --cv-paper-ko:#b3261e; --cv-paper-hole:#d9cfd7; --cv-paper-ring:#8a7a8c;  /* cahiers de cours : papier clair dans les deux thèmes */
+
+  /* ---------- 4. États ---------- */
+  --cv-alarm:#ff2a2a; --cv-alarm-rgb:255 42 42;
+  --cv-alarm-bg-1:#3a0505; --cv-alarm-bg-2:#1a0606;
+  --cv-watch-rgb:76 207 136;
+
+  /* ---------- 5. Hero (dégradé violet profond) ---------- */
+  --cv-hero-1:#7a2070; --cv-hero-2:#561550; --cv-hero-3:#3a0e36; --cv-hero-4:#1c071b;
+  --cv-hero-ink:#fff8fd; --cv-hero-ink-soft:#f6e4f3;
+  --cv-globe-1:#e9b4e0; --cv-globe-2:#932983; --cv-globe-3:#561550; --cv-globe-4:#1c071b;
+  --cv-fog-1:#f6e3f4; --cv-fog-2:#e7bfe1; --cv-fog-3:#9b4f90;
+
+  /* ---------- 6. Rôles (thème clair) — ces noms sont ceux déjà utilisés par tout le site ---------- */
+  --bg:#faf6fa; --card:#ffffff; --ink:#1d1424; --mute:#5c4d60; --line:#e5d9e5;
+  --brand:var(--cv-purple);          /* actions principales */
+  --brand2:var(--cv-purple-700);     /* variante foncée / titres de section */
+  --accent:var(--cv-green);          /* accent, actions secondaires */
+  --accent-text:var(--cv-green-700); /* vert lisible en texte sur fond clair */
+  --ok:var(--cv-green-700); --ko:#b3261e; --gold:#9a6a00;
+  --on:var(--cv-white);              /* texte posé sur --brand */
+  --wa:var(--cv-green-700);          /* bouton WhatsApp */
+  --tint:var(--cv-purple-50);        /* fond de bloc teinté */
+  color-scheme:light;
+
+  /* ---------- 7. Typographie ---------- */
+  --font-body:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --font-display:"Montserrat","Plus Jakarta Sans",system-ui,sans-serif;
+  --fs-xs:.78rem; --fs-sm:.9rem; --fs-md:1rem; --fs-lg:1.25rem;
+  --fs-xl:clamp(1.5rem,1.1rem + 1.6vw,2.1rem); --fs-2xl:clamp(1.9rem,1.2rem + 3vw,3.1rem);
+  --fw-regular:500; --fw-bold:700; --fw-black:800;
+
+  /* ---------- 8. Rayons ---------- */
+  --r-sm:8px; --r-md:12px; --r-lg:18px; --r-xl:26px; --r-pill:999px;
+
+  /* ---------- 9. Ombres ---------- */
+  --sh-1:0 1px 2px rgb(var(--cv-shadow-rgb)/.06),0 2px 8px rgb(var(--cv-shadow-rgb)/.06);
+  --sh-2:0 8px 28px rgb(var(--cv-shadow-rgb)/.14);
+  --sh-3:0 22px 60px rgb(var(--cv-shadow-rgb)/.22);
+  --sh-brand:0 8px 22px color-mix(in srgb,var(--brand) 28%,transparent);
+
+  /* ---------- 10. Espacements ---------- */
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:24px; --sp-6:32px; --sp-7:48px; --sp-8:72px;
+  --gutter:clamp(18px,6vw,96px); --maxw:1160px;
+
+  /* ---------- 11. Mouvement ---------- */
+  --ease:cubic-bezier(.2,.7,.3,1); --ease-out:cubic-bezier(.16,1,.3,1); --t:.18s;
+}
+
+/* Thème sombre : suit l'appareil, sauf si data-theme="light" est posé sur <html> */
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:var(--cv-night); --card:var(--cv-night-2); --ink:#f5eef6; --mute:#bfaec3; --line:#3a2b40;
+    --brand:var(--cv-purple-400); --brand2:var(--cv-purple-200);
+    --accent:var(--cv-green-400); --accent-text:var(--cv-green-400);
+    --ok:var(--cv-green-400); --ko:#ff9b92; --gold:#f2c14e;
+    --on:var(--cv-night); --wa:var(--cv-green-400); --tint:#271b2c;
+    --sh-1:0 1px 2px rgb(var(--cv-black-rgb)/.4);--sh-2:0 8px 28px rgb(var(--cv-black-rgb)/.5);--sh-3:0 22px 60px rgb(var(--cv-black-rgb)/.6);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:var(--cv-night); --card:var(--cv-night-2); --ink:#f5eef6; --mute:#bfaec3; --line:#3a2b40;
+  --brand:var(--cv-purple-400); --brand2:var(--cv-purple-200);
+  --accent:var(--cv-green-400); --accent-text:var(--cv-green-400);
+  --ok:var(--cv-green-400); --ko:#ff9b92; --gold:#f2c14e;
+  --on:var(--cv-night); --wa:var(--cv-green-400); --tint:#271b2c;
+  --sh-1:0 1px 2px rgb(var(--cv-black-rgb)/.4);--sh-2:0 8px 28px rgb(var(--cv-black-rgb)/.5);--sh-3:0 22px 60px rgb(var(--cv-black-rgb)/.6);
+  color-scheme:dark;
+}
+/* Impression (attestation) : toujours en couleurs claires */
+@media print{
+  :root:root:root{--bg:#fff;--card:#fff;--ink:var(--cv-code-bg);--mute:#5c4d60;--line:#e5d9e5;
+    --brand:var(--cv-purple);--brand2:var(--cv-purple-700);--ok:var(--cv-green-700);--ko:#b3261e;--gold:#9a6a00;
+    --on:var(--cv-white);--tint:var(--cv-purple-50);color-scheme:light}
+}
+
+/* ==========================================================================
+   BASE
+   ========================================================================== */
+body{font-family:var(--font-body);background:var(--bg);color:var(--ink)}
+::selection{background:color-mix(in srgb,var(--brand) 22%,transparent)}
+a{color:var(--brand)}
+.cvx-visually-hidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ==========================================================================
+   EN-TÊTE (logo + site mère)
+   ========================================================================== */
+header{display:block}
+header>div{display:flex;align-items:center;gap:var(--sp-4);flex-wrap:wrap}
+header .logo{display:inline-flex;align-items:center;gap:var(--sp-3);text-decoration:none}
+header .logo::before{content:none}
+.cvx-logo-img{display:block;height:46px;width:auto;flex:none}
+.cvx-wordmark{font:var(--fw-black) 1.06rem/1 var(--font-display);letter-spacing:.03em;color:var(--brand2)}
+.cvx-wordmark span{color:var(--accent-text)}
+header small{color:var(--mute);font:600 11px/1.3 var(--font-display);letter-spacing:.04em;text-transform:uppercase}
+.cvx-parent{margin-left:auto;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border:1px solid var(--line);
+  border-radius:var(--r-pill);font:700 12px/1 var(--font-display);letter-spacing:.03em;text-decoration:none;color:var(--accent-text);
+  background:var(--card);transition:border-color var(--t),background-color var(--t)}
+.cvx-parent:hover,.cvx-parent:focus-visible{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,var(--card))}
+@media(max-width:760px){.cvx-logo-img{height:38px}.cvx-parent{padding:7px 11px}.cvx-parent-lbl{display:none}header small{display:none}}
+
+/* ==========================================================================
+   BOUTONS (hors boutons historiques du site : classes .cvx-btn)
+   ========================================================================== */
+.cvx-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;margin:0;padding:12px 22px;
+  border:1.5px solid transparent;border-radius:var(--r-pill);font:var(--fw-bold) .95rem/1.1 var(--font-body);text-decoration:none;
+  cursor:pointer;transition:transform var(--t) var(--ease),box-shadow var(--t),background-color var(--t),color var(--t),border-color var(--t)}
+.cvx-btn--primary{background:var(--brand);color:var(--on);box-shadow:var(--sh-brand)}
+.cvx-btn--primary:hover{transform:translateY(-2px);box-shadow:var(--sh-2)}
+.cvx-btn--secondary{background:transparent;color:var(--brand);border-color:var(--brand)}
+.cvx-btn--secondary:hover{background:color-mix(in srgb,var(--brand) 10%,transparent);transform:translateY(-2px)}
+.cvx-btn--accent{background:var(--cv-green);color:var(--cv-white);box-shadow:0 8px 22px color-mix(in srgb,var(--cv-green) 32%,transparent)}
+.cvx-btn--accent:hover{background:var(--cv-green-700);transform:translateY(-2px)}
+.cvx-btn--ghost{background:transparent;color:var(--cv-hero-ink);border-color:rgb(var(--cv-white-rgb)/.55)}
+.cvx-btn--ghost:hover{background:rgb(var(--cv-white-rgb)/.14);transform:translateY(-2px)}
+.cvx-btn:focus-visible,.cvx-card:focus-visible,.cvx-tab:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.cvx-btn:active{transform:none}
+
+/* ==========================================================================
+   HERO : deux boutons d'action (la scène 3D reste celle du projet)
+   ========================================================================== */
+#hero-cta{left:50%;bottom:9vh;z-index:15;transform:translateX(-50%);display:flex;gap:var(--sp-3);flex-wrap:wrap;
+  justify-content:center;width:min(92vw,560px)}
+#hero-cta .cvx-btn{flex:1 1 210px;margin:0;min-height:48px;font-size:.95rem;letter-spacing:0;text-transform:none}
+#hero-cta .cvx-btn--accent{background:var(--cv-green);color:var(--cv-white)}
+#hero-cta .cvx-btn--accent:hover{background:var(--cv-green-700)}
+#hero-cta .cvx-btn--ghost{background:transparent;color:var(--cv-hero-ink);border:1.5px solid rgb(var(--cv-white-rgb)/.6)}
+#hero-cta .cvx-btn--ghost:hover{background:rgb(var(--cv-white-rgb)/.14)}
+@media(max-width:760px){
+  /* mobile : boutons empilés tout en bas, les autres repères du hero remontent au-dessus */
+  .cvan-hero{height:max(700px,calc(100svh - var(--eb0) - 115px));min-height:700px}
+  #hero-cta{bottom:16px;flex-direction:column;gap:8px;width:calc(100% - 36px)}
+  #hero-cta .cvx-btn{flex:0 0 auto}
+  #hero-brand{top:16px;bottom:auto;left:18px}
+  #rail{bottom:196px}
+  #step-next{bottom:186px}
+}
+
+/* ==========================================================================
+   SECTIONS DE LA PAGE D'ACCUEIL
+   ========================================================================== */
+.cvx-sec{padding:clamp(48px,8vw,96px) var(--gutter);background:var(--bg);color:var(--ink)}
+.cvx-sec--tint{background:var(--tint)}
+.cvx-wrap{max-width:var(--maxw);margin:0 auto}
+.cvx-kicker{display:inline-block;margin:0 0 var(--sp-3);font:var(--fw-black) .78rem/1 var(--font-display);letter-spacing:.14em;
+  text-transform:uppercase;color:var(--accent-text)}
+.cvx-title{margin:0 0 var(--sp-3);font:var(--fw-black) var(--fs-xl)/1.15 var(--font-display);letter-spacing:-.02em;color:var(--ink);text-wrap:balance}
+.cvx-title em{font-style:normal;color:var(--brand)}
+.cvx-lead{margin:0 0 var(--sp-6);max-width:62ch;color:var(--mute);font-size:1.02rem;line-height:1.65}
+.cvx-head{margin-bottom:var(--sp-6)}
+
+/* Révélation douce au défilement (JS ajoute .is-in ; sans JS tout reste visible) */
+.cvx-js .cvx-reveal{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease-out),transform .7s var(--ease-out);transition-delay:calc(var(--i,0)*80ms)}
+.cvx-js .cvx-reveal.is-in{opacity:1;transform:none}
+
+/* ---------- Bandeau de chiffres clés ---------- */
+.cvx-stats{background:linear-gradient(135deg,var(--cv-purple-800),var(--cv-purple-700) 55%,var(--cv-purple));color:var(--cv-white);padding:clamp(28px,5vw,48px) var(--gutter)}
+.cvx-stats ul{max-width:var(--maxw);margin:0 auto;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:var(--sp-5)}
+.cvx-stats li{text-align:center;padding:var(--sp-2) var(--sp-3);border-right:1px solid rgb(var(--cv-white-rgb)/.22)}
+.cvx-stats li:last-child{border-right:0}
+.cvx-stats b{display:block;font:var(--fw-black) clamp(2rem,1.2rem + 3vw,3.2rem)/1 var(--font-display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.cvx-stats b i{font-style:normal;font-size:.5em;margin-left:2px;color:var(--cv-green-300)}
+.cvx-stats li>span{display:block;margin-top:var(--sp-2);font-size:.9rem;line-height:1.35;color:var(--cv-hero-ink-soft)}
+@media(max-width:700px){.cvx-stats ul{grid-template-columns:repeat(2,1fr)}.cvx-stats li:nth-child(2){border-right:0}.cvx-stats li:nth-child(-n+2){padding-bottom:var(--sp-4);border-bottom:1px solid rgb(var(--cv-white-rgb)/.22)}}
+
+/* ---------- Onglets + bandeau défilant d'outils ---------- */
+.cvx-tabs{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin:0 0 var(--sp-5)}
+.cvx-tab{min-height:44px;margin:0;padding:10px 18px;border:1.5px solid var(--line);border-radius:var(--r-pill);background:var(--card);
+  color:var(--ink);font:var(--fw-bold) .9rem/1 var(--font-body);cursor:pointer;box-shadow:none;transition:background-color var(--t),color var(--t),border-color var(--t)}
+.cvx-tab:hover{border-color:var(--brand);color:var(--brand)}
+.cvx-tab[aria-selected="true"]{background:var(--brand);border-color:var(--brand);color:var(--on)}
+.cvx-marquee{position:relative;overflow:hidden;padding:var(--sp-2) 0;
+  }
+.cvx-js .cvx-marquee{-webkit-mask-image:linear-gradient(90deg,transparent,var(--cv-black) 8%,var(--cv-black) 92%,transparent);mask-image:linear-gradient(90deg,transparent,var(--cv-black) 8%,var(--cv-black) 92%,transparent)}
+.cvx-marquee[hidden]{display:none}
+.cvx-track{display:flex;flex-wrap:wrap;gap:var(--sp-3);margin:0;padding:0;list-style:none}
+.cvx-js .cvx-track{flex-wrap:nowrap;width:max-content;animation:cvx-scroll 38s linear infinite}
+.cvx-marquee:hover .cvx-track,.cvx-marquee:focus-within .cvx-track{animation-play-state:paused}
+@keyframes cvx-scroll{to{transform:translateX(calc(-50% - var(--sp-3)/2))}}
+.cvx-panel-h{margin:0 0 var(--sp-3);font:var(--fw-black) 1rem/1 var(--font-display);color:var(--brand2)}
+.cvx-js .cvx-panel-h{display:none}
+.cvx-panel+.cvx-panel{margin-top:var(--sp-5)}
+.cvx-chip{display:flex;align-items:center;gap:var(--sp-3);padding:10px 18px 10px 10px;border:1px solid var(--line);border-radius:var(--r-lg);
+  background:var(--card);box-shadow:var(--sh-1);white-space:nowrap;font-weight:var(--fw-bold);font-size:.95rem}
+.cvx-chip i{display:grid;place-items:center;width:40px;height:40px;border-radius:var(--r-md);font:var(--fw-black) .85rem/1 var(--font-display);
+  font-style:normal;color:var(--cv-white);background:var(--cv-purple)}
+.cvx-chip:nth-child(even) i{background:var(--cv-green)}
+.cvx-note{margin:var(--sp-4) 0 0;color:var(--mute);font-size:.85rem}
+
+/* ---------- Frise de parcours en 5 étapes ---------- */
+.cvx-steps{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:var(--sp-4);margin:0;padding:0;list-style:none;counter-reset:step}
+.cvx-steps::before{content:"";position:absolute;left:10%;right:10%;top:27px;height:3px;border-radius:var(--r-pill);
+  background:linear-gradient(90deg,var(--cv-purple),var(--cv-green))}
+.cvx-step{position:relative;text-align:center;padding:0 var(--sp-2)}
+.cvx-step .n{position:relative;z-index:1;display:grid;place-items:center;width:56px;height:56px;margin:0 auto var(--sp-4);border-radius:50%;
+  background:var(--card);border:3px solid var(--brand);color:var(--brand);font:var(--fw-black) 1.2rem/1 var(--font-display);box-shadow:var(--sh-1)}
+.cvx-step:nth-child(even) .n{border-color:var(--accent);color:var(--accent-text)}
+.cvx-step h3{margin:0 0 var(--sp-2);font:var(--fw-black) 1.05rem/1.2 var(--font-display);color:var(--ink)}
+.cvx-step p{margin:0;color:var(--mute);font-size:.9rem;line-height:1.5}
+@media(max-width:820px){
+  .cvx-steps{grid-template-columns:1fr;gap:var(--sp-5)}
+  .cvx-steps::before{left:27px;right:auto;top:28px;bottom:28px;width:3px;height:auto;background:linear-gradient(180deg,var(--cv-purple),var(--cv-green))}
+  .cvx-step{display:grid;grid-template-columns:56px 1fr;gap:0 var(--sp-4);text-align:left;padding:0}
+  .cvx-step .n{margin:0;grid-row:1/3}.cvx-step h3{align-self:end}
+}
+
+/* ---------- Cartes de contenu ---------- */
+.cvx-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--sp-5)}
+.cvx-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:var(--sp-3);margin:0;padding:var(--sp-5);text-align:left;
+  background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--sh-1);cursor:pointer;
+  font:inherit;font-weight:var(--fw-regular);min-height:0;transition:transform .3s var(--ease-out),box-shadow .3s,border-color .3s}
+.cvx-card:hover{transform:translateY(-4px);box-shadow:var(--sh-2);border-color:color-mix(in srgb,var(--brand) 55%,var(--line))}
+.cvx-card .ic{display:grid;place-items:center;width:48px;height:48px;border-radius:var(--r-md);background:color-mix(in srgb,var(--brand) 12%,var(--card));color:var(--brand)}
+.cvx-card:nth-child(even) .ic{background:color-mix(in srgb,var(--accent) 14%,var(--card));color:var(--accent-text)}
+.cvx-card .ic svg{width:24px;height:24px}
+.cvx-card h3{margin:0;font:var(--fw-black) 1.1rem/1.25 var(--font-display)}
+.cvx-card p{margin:0;color:var(--mute);font-size:.92rem;line-height:1.55}
+.cvx-card .go{margin-top:auto;padding-top:var(--sp-2);font-weight:var(--fw-black);font-size:.9rem;color:var(--brand)}
+.cvx-card:hover .go{text-decoration:underline}
+
+/* ---------- Bannière de félicitations ---------- */
+.cvx-banner{display:flex;align-items:center;gap:var(--sp-5);max-width:var(--maxw);margin:0 auto;padding:clamp(22px,4vw,40px);
+  border-radius:var(--r-xl);color:var(--cv-white);background:linear-gradient(120deg,var(--cv-green-900),var(--cv-green-700) 60%,var(--cv-green));box-shadow:var(--sh-3)}
+.cvx-banner .ic{flex:none;display:grid;place-items:center;width:72px;height:72px;border-radius:50%;background:rgb(var(--cv-white-rgb)/.16);font-size:2rem}
+.cvx-banner h2{margin:0 0 var(--sp-2);font:var(--fw-black) clamp(1.3rem,1rem + 1.4vw,1.9rem)/1.2 var(--font-display)}
+.cvx-banner p{margin:0;max-width:60ch;line-height:1.6;color:var(--cv-green-100)}
+.cvx-banner small{display:block;margin-bottom:var(--sp-2);font:var(--fw-black) .74rem/1 var(--font-display);letter-spacing:.14em;text-transform:uppercase;color:var(--cv-green-300)}
+@media(max-width:620px){.cvx-banner{flex-direction:column;align-items:flex-start}}
+
+/* ---------- Appel à l'action final ---------- */
+.cvx-cta{text-align:center;padding:clamp(56px,9vw,110px) var(--gutter);color:var(--cv-white);
+  background:radial-gradient(70% 120% at 50% 0%,var(--cv-purple-700),var(--cv-purple-900) 70%,var(--cv-night))}
+.cvx-cta h2{margin:0 auto var(--sp-3);max-width:20ch;font:var(--fw-black) var(--fs-2xl)/1.1 var(--font-display);letter-spacing:-.025em;text-wrap:balance}
+.cvx-cta p{margin:0 auto var(--sp-6);max-width:56ch;color:var(--cv-hero-ink-soft);line-height:1.6}
+.cvx-cta .cvx-actions{display:flex;flex-wrap:wrap;gap:var(--sp-3);justify-content:center}
+.cvx-cta .cvx-btn--primary{background:var(--cv-white);color:var(--cv-purple-800);box-shadow:var(--sh-2)}
+
+/* ==========================================================================
+   PIED DE PAGE EN 4 COLONNES
+   ========================================================================== */
+footer.cvx-footer{padding:0;text-align:left;color:var(--cv-hero-ink-soft);background:var(--cv-purple-900);border-top:4px solid var(--cv-green);font-size:.92rem}
+footer.cvx-footer b{color:var(--cv-white)}
+.cvx-foot-grid{max-width:var(--maxw);margin:0 auto;padding:clamp(36px,6vw,64px) var(--gutter) var(--sp-6);display:grid;grid-template-columns:1.3fr 1fr 1fr 1.2fr;gap:var(--sp-6)}
+.cvx-foot-brand .logo-row{display:flex;align-items:center;gap:var(--sp-3);margin-bottom:var(--sp-3)}
+.cvx-foot-brand .cvx-logo-img{height:52px;background:var(--cv-white);border-radius:var(--r-md);padding:4px}
+.cvx-foot-brand strong{font:var(--fw-black) 1.1rem/1 var(--font-display);letter-spacing:.03em;color:var(--cv-white)}
+.cvx-foot-brand p{margin:0 0 var(--sp-4);line-height:1.6}
+.cvx-foot-slogan{font:var(--fw-black) .74rem/1.5 var(--font-display);letter-spacing:.14em;text-transform:uppercase;color:var(--cv-green-300)}
+.cvx-foot-col h2{margin:0 0 var(--sp-3);font:var(--fw-black) .78rem/1 var(--font-display);letter-spacing:.14em;text-transform:uppercase;color:var(--cv-white)}
+.cvx-foot-col ul{margin:0;padding:0;list-style:none;display:grid;gap:var(--sp-2)}
+.cvx-foot-col a,.cvx-foot-col button{display:inline-block;margin:0;padding:6px 0;min-height:24px;border:0;background:none;box-shadow:none;border-radius:0;
+  color:var(--cv-hero-ink-soft);font:inherit;font-weight:var(--fw-regular);text-align:left;text-decoration:none;cursor:pointer}
+.cvx-foot-col a:hover,.cvx-foot-col button:hover{color:var(--cv-white);text-decoration:underline;filter:none;box-shadow:none;transform:none}
+.cvx-foot-col a:focus-visible,.cvx-foot-col button:focus-visible{outline:2px solid var(--cv-green-300);outline-offset:3px}
+.cvx-foot-col dl{margin:0;display:grid;gap:var(--sp-3)}
+.cvx-foot-col dt{font:var(--fw-black) .72rem/1 var(--font-display);letter-spacing:.12em;text-transform:uppercase;color:var(--cv-green-300)}
+.cvx-foot-col dd{margin:4px 0 0;line-height:1.5}
+.cvx-foot-bottom{border-top:1px solid rgb(var(--cv-white-rgb)/.16);padding:var(--sp-4) var(--gutter);text-align:center;font-size:.85rem}
+.cvx-foot-bottom div{max-width:var(--maxw);margin:0 auto}
+@media(max-width:900px){.cvx-foot-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.cvx-foot-grid{grid-template-columns:1fr}}
+
+/* ==========================================================================
+   MOUVEMENT RÉDUIT
+   ========================================================================== */
+@media (prefers-reduced-motion:reduce){
+  .cvx-js .cvx-track{animation:none;flex-wrap:wrap;width:auto;justify-content:center}
+  .cvx-track .cvx-dup{display:none}
+  .cvx-js .cvx-reveal{opacity:1;transform:none;transition:none}
+  .cvx-btn,.cvx-card{transition:none}
+}
+@media print{.cvx-sec,.cvx-stats,.cvx-cta,.cvx-banner,.cvx-parent,footer.cvx-footer{display:none!important}}
+
+/* Lisibilité du titre de la scène 3 sur fond clair/vert */
+#dest b,#dest small{text-shadow:0 2px 22px rgb(var(--cv-shadow-rgb)/.5)}
+
+.cvx-foot-bottom a{color:var(--cv-green-300)}
+.cvx-foot-col a[href^="tel:"]{white-space:nowrap}
